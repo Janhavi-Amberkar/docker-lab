@@ -1,0 +1,24 @@
+services:
+  web:
+    build: .
+    ports:
+      - "5000:5000"        # my PC port 5000 -> container port 5000
+    environment:
+      REDIS_HOST: redis    # the web container finds Redis by its service name
+    depends_on:
+      - redis
+    networks:
+      - lab-net
+
+  redis:
+    image: redis:7-alpine
+    volumes:
+      - redis-data:/data   # named volume: data stays after the container is removed
+    networks:
+      - lab-net
+
+volumes:
+  redis-data:
+
+networks:
+  lab-net:
